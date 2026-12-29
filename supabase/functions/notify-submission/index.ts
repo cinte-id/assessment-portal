@@ -55,7 +55,7 @@ Deno.serve(async (req) => {
 
     const { data, error } = await db
       .from('submissions')
-      .select('id, pr_url, notes, created_at, email_sent_at, candidates(name, role_id, roles(name))')
+      .select('id, pr_url, notes, created_at, email_sent_at, candidate_email, candidates(name, role_id, email, roles(name))')
       .eq('id', submissionId)
       .maybeSingle();
     if (error) throw error;
@@ -65,6 +65,7 @@ Deno.serve(async (req) => {
     // deno-lint-ignore no-explicit-any
     const candidate = data.candidates as any;
     const name: string = candidate.name;
+    const email: string = data.candidate_email || candidate.email || '-';
     const role: string = candidate.roles?.name ?? candidate.role_id;
     const link = /^https?:\/\//i.test(data.pr_url)
       ? `<a href="${escapeHtml(data.pr_url)}">${escapeHtml(data.pr_url)}</a>`
@@ -90,6 +91,7 @@ Deno.serve(async (req) => {
       html: `
         <h2>New assessment submission</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Role:</strong> ${escapeHtml(role)}</p>
         <p><strong>Pull request:</strong> ${link}</p>
         <p><strong>Notes:</strong></p>

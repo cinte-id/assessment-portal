@@ -91,9 +91,13 @@
 
   function errorMessage(code) {
     if (code === 'not_found') {
-      return 'We could not find an assessment for that name and role. Check the spelling and your role, or email ' + CONTACT + '.';
+      return 'We could not find an assessment matching that name or email and role. Check the spelling, your email and your role, or email ' + CONTACT + '.';
     }
     return GENERIC_ERROR;
+  }
+
+  function isEmail(value) {
+    return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   }
 
   function isWebUrl(value) {
@@ -188,6 +192,7 @@
 
   function showAssessment(data) {
     $('greeting').textContent = 'Hello, ' + (data.name || identity.name);
+    $('candidate-email').textContent = data.email || identity.email;
     $('role-pill').textContent = data.role_name || '';
     var budget = formatMinutes(data.time_budget_minutes);
     $('time-budget').textContent = budget ? 'Time budget: ' + budget : '';
@@ -208,6 +213,9 @@
 
   function showDone(submission, alreadySubmitted) {
     $('done-title').textContent = alreadySubmitted ? 'Already submitted' : 'Submission received';
+    var email = (submission && submission.candidate_email) || (identity && identity.email) || '';
+    $('done-email').textContent = email;
+    $('done-email').hidden = !email;
     var message = alreadySubmitted
       ? 'We already have your submission. To change it, email ' + CONTACT + '.'
       : 'Thank you. We have recorded your pull request.';
@@ -242,22 +250,25 @@
     event.preventDefault();
     var form = event.currentTarget;
     var name = $('name').value.trim().replace(/\s+/g, ' ');
+    var email = $('email').value.trim();
     var role = $('role').value;
+    var emailValid = isEmail(email);
     setFieldError('name', name ? '' : 'Enter your full name.');
+    setFieldError('email', emailValid ? '' : 'Enter a valid email address, such as you@example.com.');
     setFieldError('role', role ? '' : 'Select your role.');
     setAlert('start-alert', '');
-    if (!name || !role) {
-      $(name ? 'role' : 'name').focus();
+    if (!name || !emailValid || !role) {
+      $(!name ? 'name' : !emailValid ? 'email' : 'role').focus();
       return;
     }
 
     setBusy(form, true, 'Loading…');
-    rpc('get_assessment', { p_name: name, p_role: role }).then(function (data) {
+    rpc('get_assessment', { p_name: name, p_role: role, p_email: email }).then(function (data) {
       if (data.error) {
         setAlert('start-alert', errorMessage(data.error));
         return;
       }
-      identity = { name: name, role: role };
+      identity = { name: name, role: role, email: email };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(identity)); } catch (e) { /* storage blocked */ }
       if (data.submission) showDone(data.submission, true);
       else showAssessment(data);
@@ -283,7 +294,13 @@
     }
 
     setBusy(form, true, 'Submitting…');
-    rpc('submit_assessment', { p_name: identity.name, p_role: identity.role, p_pr_url: prUrl, p_notes: notes }).then(function (data) {
+    rpc('submit_assessment', {
+      p_name: identity.name,
+      p_role: identity.role,
+      p_pr_url: prUrl,
+      p_notes: notes,
+      p_email: identity.email
+    }).then(function (data) {
       if (data.error) {
         setAlert('submit-alert', errorMessage(data.error));
         return;
@@ -316,6 +333,7 @@
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved) {
         $('name').value = saved.name || '';
+        $('email').value = saved.email || '';
         $('role').value = saved.role || '';
       }
     } catch (e) { /* ignore bad or blocked storage */ }

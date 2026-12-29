@@ -32,12 +32,17 @@
 
     <section id="screen-start" aria-labelledby="start-title">
       <h1 id="start-title" tabindex="-1">Start your assessment</h1>
-      <p class="muted">Enter your name as written in your application, then choose the role you applied for.</p>
+      <p class="muted">Enter your name and email as written in your application, then choose the role you applied for.</p>
       <form id="start-form" class="card" novalidate>
         <div class="field">
           <label for="name">Full name</label>
           <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="name-error">
           <p class="field-error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden></p>
         </div>
         <div class="field">
           <label for="role">Role</label>
@@ -56,6 +61,7 @@
 
     <section id="screen-assessment" aria-labelledby="greeting" hidden>
       <h1 id="greeting" tabindex="-1"></h1>
+      <p id="candidate-email" class="muted"></p>
       <p class="meta">
         <span class="pill" id="role-pill"></span>
         <span class="meta-item">
@@ -125,6 +131,7 @@
       <div class="card done">
         <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
         <h1 id="done-title" tabindex="-1"></h1>
+        <p id="done-email" class="muted"></p>
         <p id="done-message"></p>
         <p id="done-link-row"><a id="done-link" class="break" target="_blank" rel="noopener noreferrer"></a></p>
         <p class="muted">Questions? Email <a href="mailto:rahmat@cnt.id">rahmat@cnt.id</a>.</p>
