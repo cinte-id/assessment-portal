@@ -1,6 +1,6 @@
 # CNT candidate assessment portal
 
-A small static site where candidates view their take-home assessment and submit a pull request link. Candidates enter their name, email and role to open their assessment.
+A small static site where candidates view their take-home assessment and submit a pull request link. Candidates enter their name, email and role to open their assessment. Their tasks are shown on the assessment page, and the assessment repository is public.
 
 Live: https://cinte-id.github.io/assessment-portal/
 
