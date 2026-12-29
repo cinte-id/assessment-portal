@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Candidate Assessment | CNT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <span class="wordmark">CNT</span>
+      <span class="muted">Candidate Assessment</span>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <ol class="steps" aria-label="Progress">
+      <li data-step="start">Your details</li>
+      <li data-step="assessment">Assessment</li>
+      <li data-step="done">Submitted</li>
+    </ol>
+
+    <noscript><p class="alert">Please enable JavaScript to use this page.</p></noscript>
+
+    <section id="screen-start" aria-labelledby="start-title">
+      <h1 id="start-title" tabindex="-1">Start your assessment</h1>
+      <p class="muted">Enter your name as written in your application, then choose the role you applied for.</p>
+      <form id="start-form" class="card" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role" name="role" required aria-describedby="role-error">
+            <option value="">Select a role</option>
+            <option value="engineering-lead">Engineering Lead</option>
+            <option value="forward-deployed-engineer">Forward Deployed Engineer</option>
+            <option value="full-stack-engineer">Full Stack Engineer</option>
+          </select>
+          <p class="field-error" id="role-error" hidden></p>
+        </div>
+        <div class="alert" id="start-alert" role="alert" hidden></div>
+        <button type="submit" class="button">View my assessment</button>
+      </form>
+    </section>
+
+    <section id="screen-assessment" aria-labelledby="greeting" hidden>
+      <h1 id="greeting" tabindex="-1"></h1>
+      <p class="meta">
+        <span class="pill" id="role-pill"></span>
+        <span class="meta-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="time-budget"></span>
+        </span>
+      </p>
+      <button type="button" class="link-button" data-action="restart">Not you? Start over</button>
+
+      <section class="card card-accent" aria-labelledby="policy-title">
+        <h2 id="policy-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          AI policy
+        </h2>
+        <p><strong>AI tools are allowed and expected.</strong> Use whatever assistant you normally use.</p>
+        <p>In your pull request, add a short <strong>Tools used</strong> section: which tools, and what you used them for (scaffolding, debugging, tests, nothing). You will not be penalised for using AI. You will be assessed on whether you verified what it gave you.</p>
+        <p>You may use AI assistants and documentation during this exercise. After you submit, we will ask you to walk us through your solution and make a small change live. Please do not get help from another person.</p>
+        <p>After you submit, a 30-minute conversation: you explain your work, we change one constraint live, and we ask why.</p>
+      </section>
+
+      <section class="card" aria-labelledby="repo-title">
+        <h2 id="repo-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          Repository access
+        </h2>
+        <p>The assessment repository is private. If you do not have access, contact HR.</p>
+        <a id="repo-link" class="button button-secondary" href="https://github.com/cinte-id/engineering-assessment" target="_blank" rel="noopener noreferrer">Open repository</a>
+      </section>
+
+      <h2>Your tasks</h2>
+      <div id="tasks"></div>
+
+      <section class="card" aria-labelledby="delivery-title">
+        <h2 id="delivery-title">How to deliver</h2>
+        <ol>
+          <li>Fork the repository, or create a branch.</li>
+          <li>Commit your work.</li>
+          <li>Open a pull request to <code>main</code>.</li>
+          <li>Paste the pull request link below.</li>
+        </ol>
+        <p>The pull request description must contain:</p>
+        <ul>
+          <li>your assigned modules</li>
+          <li>a <strong>Tools used</strong> section</li>
+          <li>how to run and test your work</li>
+          <li>your decisions, and what you did not do</li>
+        </ul>
+      </section>
+
+      <form id="submit-form" class="card" novalidate aria-labelledby="submit-title">
+        <h2 id="submit-title">Submit your work</h2>
+        <div class="field">
+          <label for="pr-url">Pull request URL</label>
+          <input id="pr-url" name="pr_url" type="url" inputmode="url" maxlength="500" required placeholder="https://github.com/owner/repository/pull/1" aria-describedby="pr-url-error">
+          <p class="field-error" id="pr-url-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="notes">Notes <span class="muted">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="4" maxlength="4000"></textarea>
+        </div>
+        <div class="alert" id="submit-alert" role="alert" hidden></div>
+        <button type="submit" class="button">Submit assessment</button>
+      </form>
+    </section>
+
+    <section id="screen-done" aria-labelledby="done-title" hidden>
+      <div class="card done">
+        <svg class="icon icon-large" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <h1 id="done-title" tabindex="-1"></h1>
+        <p id="done-message"></p>
+        <p id="done-link-row"><a id="done-link" class="break" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="muted">Questions? Email <a href="mailto:rahmat@cnt.id">rahmat@cnt.id</a>.</p>
+        <button type="button" class="button button-secondary" data-action="restart">Back to start</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><span class="wordmark">CNT</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
